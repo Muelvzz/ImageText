@@ -20,7 +20,7 @@
 
 #output-container {
     margin-top: 3em;
-    max-width: 400px;
+    max-width: 300px;
     min-height: 200px;
     text-align: justify;
     padding: 20px;
@@ -33,6 +33,7 @@ button {
     background-color: rgb(21, 8, 33);
     border-radius: 5px;
     cursor: pointer;
+    color: white;
 }
 
 button:hover {
