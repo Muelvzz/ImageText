@@ -1,5 +1,5 @@
 import "./app.css"
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { createWorker } from 'tesseract.js' // This is what allows us to convert image to text
 
 function App() {
@@ -35,11 +35,17 @@ function App() {
     }
   }
 
+  const handleCopy = async () => {
+    await navigator.clipboard.writeText(text)
+    alert("Copied to Clipboard")
+  }
+
   return (
     <>
       <header>
         <h1>Image to Text</h1>
       </header>
+
       <main>
         <label id='input-container'>
           <input 
@@ -49,9 +55,14 @@ function App() {
           />
           Upload a File
         </label>
+
         <div id="output-container">
-          <pre>{ text }</pre>
+          <p>{ text }</p>
         </div>
+
+        {text !== "" && (
+          <button onClick={ handleCopy }>Copy Text</button>
+        )}
       </main>
     </>
   )

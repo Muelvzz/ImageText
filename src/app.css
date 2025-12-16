@@ -1,5 +1,7 @@
 #input-container input[type="file"] {
-    display: none;
+    color: white;
+    border-radius: 4px;
+    padding: 3px;
 }
 
 #input-container {
@@ -12,6 +14,27 @@
 }
 
 #input-container:hover {
-    background-color: gray;
+    background-color: rgb(22, 18, 18);
     transition: 0.3s;
+}
+
+#output-container {
+    margin-top: 3em;
+    max-width: 400px;
+    min-height: 200px;
+    text-align: justify;
+    padding: 20px;
+    border: 3px solid black;
+    border-radius: 3px;
+}
+
+button {
+    margin-top: 1rem;
+    background-color: rgb(21, 8, 33);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    text-decoration: underline;
 }
