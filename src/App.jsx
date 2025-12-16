@@ -1,33 +1,51 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import { useState, useEffect } from 'react'
+import { createWorker } from 'tesseract.js' // This is what allows us to convert image to text
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [text, setText] = useState("")
+
+  async function handleFile(e) {
+    const file = e.target.files[0]
+
+    if (!file) return // if there is no file input then return nothing
+
+    const image = new Image()
+    image.src = URL.createObjectURL(file)
+    image.onload = async () => {
+      const canvas = document.createElement("canvas")
+      const ctx = canvas.getContext("2d")
+      canvas.width = image.width
+      canvas.height = image.height
+      ctx.drawImage(image, 0, 0)
+
+      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height)
+      for (let i = 0; i < imageData.data.length; i += 4) {
+        const avg = (imageData.data[i] + imageData.data[i+1] + imageData.data[i+2]) / 3
+        imageData.data[i] = imageData.data[i+1] = imageData.data[i+2] = avg
+      }
+      ctx.putImageData(imageData, 0, 0)
+
+      const worker = await createWorker("eng")
+
+      const { data: { text } } = await worker.recognize(canvas)
+      setText(text)
+      await worker.terminate()
+    }
+  }
 
   return (
     <>
       <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+        <h1>OCR Demo</h1>
+        <input 
+          type="file"
+          accept='image/*'
+          onChange={ handleFile }
+         />
+
+          <pre>{ text }</pre>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
