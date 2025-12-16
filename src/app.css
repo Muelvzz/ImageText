@@ -1,0 +1,17 @@
+#input-container input[type="file"] {
+    display: none;
+}
+
+#input-container {
+    display: inline-block;
+    padding: 8px 16px;
+    background-color: black;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#input-container:hover {
+    background-color: gray;
+    transition: 0.3s;
+}

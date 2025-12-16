@@ -1,3 +1,4 @@
+import "./app.css"
 import { useState, useEffect } from 'react'
 import { createWorker } from 'tesseract.js' // This is what allows us to convert image to text
 
@@ -36,16 +37,22 @@ function App() {
 
   return (
     <>
-      <div>
-        <h1>OCR Demo</h1>
-        <input 
-          type="file"
-          accept='image/*'
-          onChange={ handleFile }
-         />
-
+      <header>
+        <h1>Image to Text</h1>
+      </header>
+      <main>
+        <label id='input-container'>
+          <input 
+            type="file"
+            accept='image/*'
+            onChange={ handleFile }
+          />
+          Upload a File
+        </label>
+        <div id="output-container">
           <pre>{ text }</pre>
-      </div>
+        </div>
+      </main>
     </>
   )
 }
